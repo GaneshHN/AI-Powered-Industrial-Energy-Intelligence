@@ -48,15 +48,15 @@ export const MachineDistributionChart: React.FC<MachineDistributionChartProps> =
           No machine energy distribution recorded for this period.
         </div>
       ) : (
-        <div className="space-y-2">
-          {data.slice(0, 6).map((item) => {
+        <div className="space-y-1">
+          {data.slice(0, 10).map((item) => {
             const widthPct = maxEnergy > 0 ? Math.round((item.energyKwh / maxEnergy) * 100) : 0;
 
             return (
               <div
                 key={item.machineId}
                 onClick={() => handleRowClick(item.machineId)}
-                className="p-2 rounded-xs hover:bg-[#F4F6F8] transition-colors cursor-pointer border border-transparent hover:border-slate-200 group"
+                className="px-1.5 py-1.5 rounded-xs hover:bg-[#F4F6F8] transition-colors cursor-pointer border border-transparent hover:border-slate-200 group"
               >
                 <div className="flex items-center justify-between text-xs mb-1">
                   <div className="flex items-center gap-2 min-w-0">

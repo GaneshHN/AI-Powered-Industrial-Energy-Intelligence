@@ -13,7 +13,11 @@ class Settings(BaseSettings):
     jwt_secret: SecretStr = SecretStr("")
     jwt_issuer: str = "enerpilot"
     jwt_access_token_minutes: int = Field(default=30, ge=1, le=1440)
-    cors_origins: list[str] = ["http://localhost:3000", "http://localhost:5173"]
+    cors_origins: list[str] = [
+        "http://localhost:3000",
+        "http://localhost:3002",
+        "http://localhost:5173",
+    ]
     ml_service_url: str | None = None
     energy_cost_per_kwh: float = Field(default=0, ge=0)
     co2_kg_per_kwh: float = Field(default=0, ge=0)

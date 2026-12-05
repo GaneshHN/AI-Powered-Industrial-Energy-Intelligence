@@ -92,6 +92,8 @@ export const EnergyTrendChart: React.FC<EnergyTrendChartProps> = ({ data, height
               fontSize={11}
               tickLine={false}
               axisLine={{ stroke: '#EDF1F4' }}
+              interval="preserveStartEnd"
+              minTickGap={24}
             />
             <YAxis
               stroke="#687684"
@@ -99,6 +101,7 @@ export const EnergyTrendChart: React.FC<EnergyTrendChartProps> = ({ data, height
               tickLine={false}
               axisLine={false}
               unit=" kWh"
+              width={58}
             />
             <Tooltip
               content={({ active, payload, label }) => {

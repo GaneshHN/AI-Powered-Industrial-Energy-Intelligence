@@ -35,13 +35,21 @@ export const ProductionVsEnergyChart: React.FC<ProductionVsEnergyChartProps> = (
       <div style={{ width: '100%', height }}>
         <ResponsiveContainer width="100%" height="100%">
           <ComposedChart data={data} margin={{ top: 10, right: 10, left: -10, bottom: 0 }}>
-            <CartesianGrid strokeDasharray="3 3" stroke="#EDF1F4" vertical={false} />
+            <defs>
+              <linearGradient id="productionBarGradient" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor="#4F7F78" stopOpacity={0.95} />
+                <stop offset="100%" stopColor="#86A79F" stopOpacity={0.72} />
+              </linearGradient>
+            </defs>
+            <CartesianGrid strokeDasharray="3 3" stroke="#DDE5EA" vertical={false} />
             <XAxis
               dataKey="time"
               stroke="#687684"
               fontSize={11}
               tickLine={false}
               axisLine={{ stroke: '#EDF1F4' }}
+              interval="preserveStartEnd"
+              minTickGap={24}
             />
             {/* Left Y Axis: Energy kWh */}
             <YAxis
@@ -51,6 +59,7 @@ export const ProductionVsEnergyChart: React.FC<ProductionVsEnergyChartProps> = (
               tickLine={false}
               axisLine={false}
               unit=" kWh"
+              width={58}
             />
             {/* Right Y Axis: Production Units */}
             <YAxis
@@ -61,6 +70,7 @@ export const ProductionVsEnergyChart: React.FC<ProductionVsEnergyChartProps> = (
               tickLine={false}
               axisLine={false}
               unit=" u"
+              width={48}
             />
             <Tooltip
               content={({ active, payload, label }) => {
@@ -100,10 +110,10 @@ export const ProductionVsEnergyChart: React.FC<ProductionVsEnergyChartProps> = (
               yAxisId="units"
               dataKey="productionUnits"
               name="Production (Units)"
-              fill="#23865B"
-              fillOpacity={0.75}
-              radius={[2, 2, 0, 0]}
-              barSize={12}
+              fill="url(#productionBarGradient)"
+              fillOpacity={0.82}
+              radius={[3, 3, 0, 0]}
+              barSize={14}
             />
             <Line
               yAxisId="energy"

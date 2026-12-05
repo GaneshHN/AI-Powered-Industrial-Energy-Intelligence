@@ -258,7 +258,7 @@ export const DashboardView: React.FC = () => {
       {/* Main Analytical Visualizations Row */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
         {/* Energy Consumption Trend (2 Columns on large screens) */}
-        <div className="lg:col-span-2 bg-white border border-[#EDF1F4] rounded-xs p-4 shadow-2xs">
+        <div className="lg:col-span-2 min-w-0 bg-white border border-[#EDF1F4] rounded-xs p-4 shadow-2xs">
           <EnergyTrendChart data={trendSeries} height={280} />
         </div>
 
@@ -278,7 +278,7 @@ export const DashboardView: React.FC = () => {
       {/* Secondary Operational Visualizations Row */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
         {/* Production vs Energy Dual Axis */}
-        <div className="lg:col-span-2 bg-white border border-[#EDF1F4] rounded-xs p-4 shadow-2xs">
+        <div className="lg:col-span-2 min-w-0 bg-white border border-[#EDF1F4] rounded-xs p-4 shadow-2xs">
           <ProductionVsEnergyChart data={trendSeries} height={260} />
         </div>
 
